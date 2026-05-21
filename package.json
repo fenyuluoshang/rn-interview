@@ -8,6 +8,9 @@
     "android": "expo run:android",
     "ios": "expo run:ios",
     "web": "expo start --web",
+    "build:ios:simulator": "eas build -p ios --profile ios-simulator",
+    "build:android:apk": "eas build -p android --profile android-apk",
+    "build:android:aab": "eas build -p android --profile production",
     "lint": "expo lint"
   },
   "dependencies": {
