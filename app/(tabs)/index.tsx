@@ -63,12 +63,12 @@ export default function MessagesScreen() {
   );
 
   return (
-    <View className={`flex-1 bg-white ${isDesktop ? 'ml-16' : 'ml-0'}`}>
+    <View className={`flex-1 bg-white dark:bg-slate-950 ${isDesktop ? 'ml-16' : 'ml-0'}`}>
       <MessagesHeader topInset={Math.max(insets.top, 0)} />
       <ConversationSearch value={searchQuery} onChangeText={setSearchQuery} />
       {isLoading ? (
-        <View className="flex-1 items-center justify-center bg-white px-4">
-          <Text selectable className="text-[15px] text-gray-500">
+        <View className="flex-1 items-center justify-center bg-white px-4 dark:bg-slate-950">
+          <Text selectable className="text-[15px] text-gray-500 dark:text-slate-400">
             Loading conversations...
           </Text>
         </View>

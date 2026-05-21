@@ -14,7 +14,7 @@ export function ChatHeader({ title }: ChatHeaderProps) {
 
   return (
     <View
-      className="flex-row items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 pb-3"
+      className="flex-row items-center justify-between gap-3 border-b border-gray-200 bg-white px-4 pb-3 dark:border-slate-800 dark:bg-slate-950"
       style={{
         paddingTop: Math.max(insets.top, 0) + 16,
         minHeight: Math.max(insets.top, 0) + 68,
@@ -22,7 +22,7 @@ export function ChatHeader({ title }: ChatHeaderProps) {
       <View className="flex-1 flex-row items-center gap-2">
         <ChatIconButton name="arrow-back" onPress={() => router.back()} />
         <View className="flex-1">
-          <Text selectable numberOfLines={1} className="text-2xl font-extrabold text-gray-900">
+          <Text selectable numberOfLines={1} className="text-2xl font-extrabold text-gray-900 dark:text-slate-100">
             {title}
           </Text>
         </View>

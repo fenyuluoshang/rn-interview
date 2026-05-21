@@ -22,19 +22,19 @@ export function MessageBubble({ message, defaultAvatar, maxWidth }: MessageBubbl
             className={`max-w-full shrink px-3.5 py-[9px] ${
               isUser
                 ? 'rounded-[10px] rounded-br-sm bg-blue-500'
-                : 'rounded-[10px] rounded-bl-sm bg-gray-200'
+                : 'rounded-[10px] rounded-bl-sm bg-gray-200 dark:bg-slate-800'
             }`}>
             <Text
               selectable
               className={`shrink flex-wrap text-[15px] leading-[21px] ${
-                isUser ? 'text-white' : 'text-gray-900'
+                isUser ? 'text-white' : 'text-gray-900 dark:text-slate-100'
               }`}>
               {message.content}
             </Text>
           </View>
           <Text
             selectable
-            className={`text-xs tabular-nums text-gray-500 ${isUser ? 'text-right' : 'text-left'}`}>
+            className={`text-xs tabular-nums text-gray-500 dark:text-slate-500 ${isUser ? 'text-right' : 'text-left'}`}>
             {message.timestamp}
           </Text>
         </View>

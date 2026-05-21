@@ -77,10 +77,10 @@ export function MessageList({
       onContentSizeChange={handleContentSizeChange}
       onScroll={handleScroll}
       scrollEventThrottle={100}
-      className="flex-1 bg-gray-50">
+      className="flex-1 bg-gray-50 dark:bg-slate-950">
       {isLoadingPrevious ? (
         <View className="h-10 items-center justify-center">
-          <Text selectable className="text-[13px] text-gray-500">
+          <Text selectable className="text-[13px] text-gray-500 dark:text-slate-400">
             Loading earlier messages...
           </Text>
         </View>

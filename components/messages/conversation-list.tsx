@@ -35,7 +35,7 @@ export function ConversationList({
       onScroll={handleScroll}
       scrollEventThrottle={100}
       contentContainerClassName={isDesktop ? 'pb-0' : 'pb-2.5'}
-      className="flex-1 bg-white">
+      className="flex-1 bg-white dark:bg-slate-950">
       {conversations.length > 0 ? (
         <>
           {conversations.map((conversation) => (
@@ -47,7 +47,7 @@ export function ConversationList({
           ))}
           {isLoadingMore ? (
             <View className="h-14 items-center justify-center">
-              <Text selectable className="text-[13px] text-gray-500">
+              <Text selectable className="text-[13px] text-gray-500 dark:text-slate-400">
                 Loading more...
               </Text>
             </View>

@@ -4,6 +4,7 @@ import { Tabs } from 'expo-router';
 import { useWindowDimensions } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
+import { useAppTheme } from '@/components/app-theme';
 import { Pressable, Text, View } from '@/tw';
 
 const activeTint = '#2563eb';
@@ -16,6 +17,7 @@ function tabIconName(routeName: string) {
 function ChatTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
   const { width } = useWindowDimensions();
   const insets = useSafeAreaInsets();
+  const { isDarkMode } = useAppTheme();
   const isDesktop = width >= 1024;
 
   if (isDesktop) {
@@ -62,7 +64,7 @@ function ChatTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
 
   return (
     <View
-      className="flex-row gap-1 border-t border-gray-200 bg-white px-3 pt-2.5"
+      className="flex-row gap-1 border-t border-gray-200 bg-white px-3 pt-2.5 dark:border-slate-800 dark:bg-slate-950"
       style={{
         paddingBottom: Math.max(insets.bottom, 0) + 12,
         minHeight: Math.max(insets.bottom, 0) + 67,
@@ -94,17 +96,21 @@ function ChatTabBar({ state, descriptors, navigation }: BottomTabBarProps) {
               }
             }}
             className={`min-h-[52px] flex-1 items-center justify-center gap-0.5 rounded-xl ${
-              isFocused ? 'bg-blue-50' : 'bg-white active:bg-gray-50'
+              isFocused
+                ? 'bg-blue-50 dark:bg-blue-500/20'
+                : 'bg-white active:bg-gray-50 dark:bg-slate-950 dark:active:bg-slate-900'
             }`}>
             <MaterialIcons
               name={tabIconName(route.name)}
               size={24}
-              color={isFocused ? activeTint : inactiveTint}
+              color={isFocused ? activeTint : isDarkMode ? '#94a3b8' : inactiveTint}
             />
             <Text
               selectable
               numberOfLines={1}
-              className={`text-xs font-bold ${isFocused ? 'text-blue-600' : 'text-gray-500'}`}>
+              className={`text-xs font-bold ${
+                isFocused ? 'text-blue-600 dark:text-blue-300' : 'text-gray-500 dark:text-slate-400'
+              }`}>
               {String(label)}
             </Text>
           </Pressable>

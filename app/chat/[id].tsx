@@ -93,13 +93,13 @@ export default function ChatWindowScreen() {
   return (
     <KeyboardAvoidingView
       behavior={process.env.EXPO_OS === 'ios' ? 'padding' : undefined}
-      className="flex-1 bg-white">
+      className="flex-1 bg-white dark:bg-slate-950">
       <Stack.Screen options={{ headerShown: false }} />
       <ChatHeader title={conversation.name} />
       <ChatStatusBar status={conversation.status} />
       {isLoading ? (
-        <View className="flex-1 items-center justify-center bg-gray-50 px-4">
-          <Text selectable className="text-[15px] text-gray-500">
+        <View className="flex-1 items-center justify-center bg-gray-50 px-4 dark:bg-slate-950">
+          <Text selectable className="text-[15px] text-gray-500 dark:text-slate-400">
             Loading messages...
           </Text>
         </View>
